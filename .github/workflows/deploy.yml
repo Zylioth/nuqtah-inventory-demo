@@ -53,7 +53,8 @@ jobs:
           SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'htdocs/' }}
           DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
         run: |
-          # Code is sent every time. Pictures and video only when missing or a different size.
+          # Code is sent every time. Pictures and video only when missing: InfinityFree
+          # reports different sizes for them and sometimes refuses to overwrite them.
           # The hosted .env holds the live database settings and is never sent.
           cat > "$RUNNER_TEMP/deploy.lftp" <<SCRIPT
           set cmd:fail-exit yes
@@ -64,7 +65,7 @@ jobs:
           set net:max-retries 10
           set net:reconnect-interval-base 5
           open --env-password -u "$FTP_USERNAME" "$FTP_SERVER"
-          mirror -R $DRY_RUN --no-perms --verbose --transfer-all -x '(^|/)\.git' -x '(^|/)\.env' -x '^(tests|docs|docker)/' -x '^storage/.*\.log$' -x '^(Dockerfile|docker-compose\.yml|\.dockerignore|railway\.json|README\.md)$' -x '^assets/(img|upload|video)/' . "$SERVER_DIR"
-          mirror -R $DRY_RUN --no-perms --verbose --ignore-time -x '^(css|js)/' assets "${SERVER_DIR}assets"
+          mirror -R $DRY_RUN --no-perms --verbose --transfer-all -x '(^|/)\.git' -x '(^|/)\.env' -x '^(tests|docs|docker)/' -x '^storage/.*\.log$' -x '^(Dockerfile|docker-compose\.yml|\.dockerignore|railway\.json|README\.md)$' -x '^assets/(img/|video/|upload/[^.])' . "$SERVER_DIR"
+          mirror -R $DRY_RUN --no-perms --verbose --only-missing -x '^(css|js)/' -x '(^|/)\.htaccess$' assets "${SERVER_DIR}assets"
           SCRIPT
           lftp -f "$RUNNER_TEMP/deploy.lftp"
