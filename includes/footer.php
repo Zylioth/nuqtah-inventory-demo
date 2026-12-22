@@ -22,7 +22,7 @@
                 <div class="d-flex align-items-center justify-content-center justify-content-md-start mb-3">
                     <img src="assets/img/logoNuqtah_White.png" alt="Logo Nuqtah" height="45" class="me-3" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));">
                     <div class="border-start border-light opacity-50 mx-1" style="height: 30px;"></div>
-                    <img src="assets/img/ITQSHHBLogo.png" alt="ITQSHHB Logo" height="50" class="ms-3" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));">
+                    <img src="assets/img/itqshhb-logo.png" alt="ITQSHHB Logo" height="50" class="ms-3" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));">
                 </div>                
                 
                 <p class="small mb-1 fw-bold">© 2026 Institut Tahfiz Al-Quran Sultan Haji Hassanal Bolkiah</p>
