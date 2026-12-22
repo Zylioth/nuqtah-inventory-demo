@@ -2,12 +2,10 @@
 
 A web-based ICT asset management system for a school's IT department: track inventory, manage serial-tagged hardware, handle borrowing requests end-to-end, and keep an audit log. Built with plain PHP and MySQL, no framework.
 
-**Live demo:** **https://nuqtah-demo.up.railway.app** — log in with `admin` / `demo1234`
+**Live demo:** **https://nuqtah-demo.infinityfree.me** — log in with `admin` / `demo1234`
 **Fully clickable demo · seeded data · shared state**
 
-> Running on a Railway trial. If the URL is down, the trial credit has expired rather than the build being broken — everything you need to run it yourself is below.
-
-> Everything works: add to cart, submit a request, approve it, hand over, return it, add an asset. The data is shared and it drifts, so the demo reseeds on every deploy and an admin can reset it from the sidebar. Deleting records and changing passwords are the only actions disabled, because either one would break the demo for the next visitor.
+> Everything works: add to cart, submit a request, approve it, hand over, return it, add an asset. The data is shared and it drifts, so an admin can reset it from the sidebar. Deleting records and changing passwords are the only actions disabled, because either one would break the demo for the next visitor.
 
 ---
 
@@ -90,7 +88,7 @@ All accounts share the password **`demo1234`**.
 | Database  | MySQL / MariaDB, PDO with prepared statements throughout        |
 | Frontend  | Server-rendered PHP, Bootstrap 5, vanilla JS, hand-written CSS |
 | Email     | PHPMailer over SMTP (vendored, no Composer)                   |
-| Hosting   | Docker → Railway, MySQL add-on                                 |
+| Hosting   | InfinityFree (live demo); Docker for local or Railway          |
 
 ---
 
