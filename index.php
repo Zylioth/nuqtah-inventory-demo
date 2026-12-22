@@ -770,7 +770,7 @@ session_start();
         <div class="nq-logos">
             <img class="nq-logo-nuqtah" src="assets/img/logoNuqtah_White.png" alt="Nuqtah Logo">
             <div class="nq-divider" aria-hidden="true"></div>
-            <img class="nq-logo-itq" src="assets/img/itqshhb-logo.png" alt="ITQSHHB Logo">
+            <img class="nq-logo-itq" src="assets/img/itqshhb-logo-small.png" alt="ITQSHHB Logo">
         </div>
 
         <h1 class="nq-hero-title">Campus IT gear,<br><span>tracked end to end.</span></h1>
