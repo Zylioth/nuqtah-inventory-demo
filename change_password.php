@@ -24,7 +24,7 @@ if (!isset($_SESSION['user_id'])) {
 
 <div class="container change-card">
     <div class="card shadow-sm rounded-4 p-4">
-        <h4 class="mb-3">Change Password</h4>
+        <h1 class="h4 mb-3">Change Password</h1>
 
         <?php if (isset($_GET['error'])): ?>
             <div class="alert alert-danger small">
@@ -43,19 +43,19 @@ if (!isset($_SESSION['user_id'])) {
 
         <form action="actions/change_password.php" method="post">
             <div class="mb-3">
-                <label class="form-label small">Current Password</label>
-                <input type="password" name="current_password" class="form-control" required>
+                <label class="form-label small" for="current_password">Current Password</label>
+                <input type="password" id="current_password" name="current_password" autocomplete="current-password" class="form-control" required>
             </div>
 
             <div class="mb-3">
-                <label class="form-label small">New Password</label>
-                <input type="password" name="new_password" class="form-control" required>
+                <label class="form-label small" for="new_password">New Password</label>
+                <input type="password" id="new_password" name="new_password" autocomplete="new-password" class="form-control" required>
                 <div class="form-text small">Minimum 8 characters recommended.</div>
             </div>
 
             <div class="mb-3">
-                <label class="form-label small">Confirm New Password</label>
-                <input type="password" name="confirm_password" class="form-control" required>
+                <label class="form-label small" for="confirm_password">Confirm New Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" autocomplete="new-password" class="form-control" required>
             </div>
 
             <div class="d-flex justify-content-end">

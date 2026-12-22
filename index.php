@@ -776,7 +776,7 @@ session_start();
         <h1 class="nq-hero-title">Campus IT gear,<br><span>tracked end to end.</span></h1>
 
         <p class="nq-hero-lede">
-            An IT Inventory Management System built for ITQSHHB — request equipment,
+            An IT Inventory Management System built for ITQSHHB. Request equipment,
             follow live stock, and return it on time. No paper forms.
         </p>
 

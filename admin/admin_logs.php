@@ -136,14 +136,13 @@ $logs = $stmt->fetchAll();
 </head>
 <body>
 
+<?php include 'includes/sidebar.php'; ?>
+<main class="adm-page">
 <div class="container audit-container">
     <!-- Action Header Panel (Hidden on Print out) -->
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 no-print">
-        <a href="index.php" class="btn btn-outline-secondary rounded-pill px-4 bg-white text-dark text-decoration-none border shadow-sm">
-            <i class="bi bi-arrow-left me-2"></i>Dashboard
-        </a>
-        <div class="text-md-end">
-            <h3 class="fw-bold mb-0">System Audit Log</h3>
+    <div class="adm-head no-print">
+        <div>
+            <h1 class="fw-bold mb-0">System Audit Log</h1>
             <small class="text-muted text-uppercase fw-bold" style="letter-spacing: 1px; font-size: 0.75rem;">Security Administration Mode</small>
         </div>
         <button onclick="window.print()" class="btn btn-dark rounded-pill px-4 shadow-sm">
@@ -173,7 +172,7 @@ $logs = $stmt->fetchAll();
                     <div class="input-group">
                         <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
                         <input type="text" name="search" class="form-control border-start-0 border-end-0 ps-0" 
-                               placeholder="Search logs by keyword, admin username, action details..." 
+                               placeholder="Search logs..." aria-label="Search logs by keyword, admin username or action"
                                value="<?php echo htmlspecialchars($search); ?>" style="height: 42px;">
                         <?php if ($search !== ''): ?>
                             <a href="admin_logs.php" class="btn btn-white bg-white border-start-0 border-end-0 text-muted d-flex align-items-center px-3" title="Clear Filters">
@@ -201,8 +200,8 @@ $logs = $stmt->fetchAll();
     <!-- Audit Log Records Grid Card -->
     <div class="card overflow-hidden">
         <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
+            <div class="table-responsive stack-host">
+                <table class="table table-hover align-middle mb-0 stack">
                     <thead>
                         <tr>
                             <th class="ps-4" width="20%">Timestamp</th>
@@ -215,20 +214,20 @@ $logs = $stmt->fetchAll();
                         <?php if (count($logs) > 0): ?>
                             <?php foreach ($logs as $log): ?>
                             <tr>
-                                <td class="ps-4 py-3">
+                                <td class="ps-4 py-3" data-label="Time">
                                     <span class="text-muted d-block small mb-1"><?php echo date('D, d M Y', strtotime($log['timestamp'])); ?></span>
                                     <span class="fw-bold text-dark"><i class="bi bi-clock me-1 text-muted"></i> <?php echo date('h:i A', strtotime($log['timestamp'])); ?></span>
                                 </td>
-                                <td>
+                                <td data-label="Administrator">
                                     <div class="d-flex align-items-center admin-user">
                                         <i class="bi bi-person-badge-fill me-2 opacity-75"></i>
                                         <code><?php echo htmlspecialchars($log['username']); ?></code>
                                     </div>
                                 </td>
-                                <td class="action-text py-3 text-dark font-monospace" style="font-size: 0.85rem;">
+                                <td class="action-text py-3 text-dark font-monospace cell-full" style="font-size: 0.85rem;">
                                     <?php echo htmlspecialchars($log['action_taken']); ?>
                                 </td>
-                                <td class="text-end pe-4 no-print">
+                                <td class="text-end pe-4 no-print" data-label="Flag">
                                     <?php
                                         // Dynamic text parser to highlight critical security events (Upgrade)
                                         $action = strtolower($log['action_taken']);
@@ -303,6 +302,7 @@ $logs = $stmt->fetchAll();
         End of system report. Generated on <?php echo date('d M Y, h:i A'); ?>
     </p>
 </div>
+</main>
 
 </body>
 </html>

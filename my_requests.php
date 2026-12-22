@@ -455,7 +455,7 @@ $categoryIcons = [
                     $statusClass = 'nq-st--' . strtolower(str_replace(' ', '-', $status));
                     $category = $row['category'];
                     $categoryIcon = $categoryIcons[$category] ?? 'bi-box';
-                    $requestedOn = !empty($row['request_date']) ? date('d M Y', strtotime($row['request_date'])) : '—';
+                    $requestedOn = !empty($row['request_date']) ? date('d M Y', strtotime($row['request_date'])) : 'Not recorded';
 
                     $noteTone = '';
                     $noteIcon = 'bi-info-circle';

@@ -1,0 +1,208 @@
+/* Shared admin layer. Loaded by admin/includes/sidebar.php, so it follows each page's own <style>. */
+
+body { font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+/* Some pages use .btn-teal without defining it, which left white text on white */
+.btn-teal { background-color: #00796B; color: #fff; border: 0; }
+.btn-teal:hover, .btn-teal:focus-visible { background-color: #004D40; color: #fff; }
+
+.adm-page { min-width: 0; }
+.adm-page h1 { font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); }
+
+@media (min-width: 992px) {
+    .adm-page { margin-left: 260px; }
+}
+
+/* Top bar for phones and tablets */
+.adm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    background: #00796B;
+}
+.adm-topbar img { height: 34px; width: auto; }
+.adm-topbar button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: #fff;
+    font-size: 1.6rem;
+}
+.adm-topbar button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+@media (min-width: 992px) { .adm-topbar { display: none; } }
+
+/* Page heading with actions */
+.adm-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+.adm-head p { margin: 0; }
+
+/* Narrow screens: add/edit forms and the printable report sheet */
+@media screen and (max-width: 767.98px) {
+    .adm-form.main-content { padding: 1rem 0; }
+    .adm-form .card-body { padding: 1.25rem !important; }
+    .adm-form .d-flex.bg-light.p-4 { flex-direction: column; align-items: stretch !important; gap: 0.75rem; }
+    .report-paper { min-height: 0; padding: 1.25rem; }
+    .report-header { flex-direction: column; gap: 0.75rem; }
+    .report-header .text-end { text-align: left !important; }
+    .report-paper .col-4 { padding-left: 0.3rem; padding-right: 0.3rem; }
+    .report-paper .col-4 > div { height: 100%; padding: 0.6rem !important; }
+    .report-paper .col-4 p { font-size: 0.7rem; }
+    .report-paper .col-4 h2, .report-paper .col-4 h4 { font-size: 1.15rem; }
+    .signature-line { width: 100%; }
+}
+
+/* Touch screens and narrow windows */
+@media (max-width: 991.98px), (pointer: coarse) {
+    .adm-page .btn,
+    .adm-page .form-control,
+    .adm-page .form-select,
+    .adm-page .page-link,
+    .adm-page .input-group-text,
+    .modal .btn,
+    .modal .form-select,
+    .modal input.form-control,
+    .sidebar .nav-link { min-height: 44px; }
+    .adm-page .btn,
+    .modal .btn,
+    .adm-page .page-link { display: inline-flex; align-items: center; justify-content: center; }
+    .adm-page .btn.d-none { display: none; }
+    .sidebar .nav-link { justify-content: flex-start; }
+    .modal .btn-close { padding: 0.9rem; }
+    /* 16px stops iOS zooming into a focused field */
+    .adm-page .form-control,
+    .adm-page .form-select,
+    .modal .form-control,
+    .modal .form-select { font-size: 1rem; }
+}
+
+.pagination { flex-wrap: wrap; justify-content: center; }
+
+/* Tall dialogs scroll inside themselves instead of running off screen */
+.modal-content { max-height: calc(100dvh - 1rem); }
+.modal-content > form { display: flex; flex-direction: column; min-height: 0; }
+.modal-body { overflow-y: auto; }
+.modal .form-check .form-check-input { float: none; flex: 0 0 auto; margin-top: 0; }
+.modal .form-check { display: flex; align-items: center; gap: 0.25rem; }
+
+/* Serial tag list is injected by AJAX */
+#tagListBody { overflow-x: auto; }
+
+/* Tables become cards when their container is too narrow. Cells carry data-label. */
+@media screen {
+    .stack-host { container-type: inline-size; }
+
+    @container (max-width: 759.98px) {
+        .table.stack { display: block; }
+        .table.stack thead { display: none; }
+        .table.stack tbody { display: block; }
+        .table.stack tr {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.75rem 1rem;
+            padding: 1rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .table.stack tr:last-child { border-bottom: 0; }
+        .table.stack td {
+            display: block !important;
+            min-width: 0 !important;
+            width: auto;
+            padding: 0 !important;
+            border: 0;
+            box-shadow: none;
+            text-align: left !important;
+            overflow-wrap: anywhere;
+        }
+        .table.stack td[data-label]::before {
+            content: attr(data-label);
+            display: block;
+            margin-bottom: 0.15rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5c636a;
+        }
+        .table.stack td.cell-full,
+        .table.stack td[colspan] { grid-column: 1 / -1; }
+        .table.stack td.cell-actions { grid-column: 1 / -1; }
+        .table.stack .action-buttons,
+        .table.stack .cell-actions > div { display: flex; gap: 0.5rem; }
+        .table.stack .cell-actions .btn { flex: 1 1 0; }
+
+        /* Inventory: thumbnail beside the name */
+        .table.stack-media tr { grid-template-columns: 64px repeat(2, minmax(0, 1fr)); }
+        .table.stack-media td.cell-media { grid-column: 1; grid-row: 1 / span 3; }
+        .table.stack-media td.cell-title { grid-column: 2 / -1; }
+        .table.stack-media td[data-label="Status"] { grid-column: 2 / -1; }
+        .table.stack-media .asset-tag-btn { justify-content: flex-start; }
+        /* Schedule reads as two columns, not one long list */
+        .table.stack td .schedule-item { margin: 0; }
+        .table.stack td .schedule-item:first-child { margin-top: 0.25rem; }
+        .table.stack-wide td > .d-flex.flex-column {
+            display: grid !important;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.5rem;
+        }
+        .table.stack-media td.cell-actions,
+        .table.stack-media td[colspan] { grid-column: 1 / -1; }
+    }
+
+    /* The requests table needs more room than the others */
+    @container (min-width: 760px) and (max-width: 899.98px) {
+        .table.stack-wide { display: block; }
+        .table.stack-wide thead { display: none; }
+        .table.stack-wide tbody { display: block; }
+        .table.stack-wide tr {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 0.75rem 1rem;
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .table.stack-wide td {
+            display: block;
+            min-width: 0 !important;
+            padding: 0 !important;
+            border: 0;
+            text-align: left !important;
+        }
+        .table.stack-wide td[data-label]::before {
+            content: attr(data-label);
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #5c636a;
+        }
+        .table.stack-wide td.cell-full,
+        .table.stack-wide td.cell-actions { grid-column: 1 / -1; }
+        .table.stack-wide .action-buttons { justify-content: flex-start; }
+    }
+}
+
+/* Laptop widths: keep the requests table as a table by trimming its padding */
+@media screen and (min-width: 992px) and (max-width: 1439.98px) {
+    .requests-container .table > :not(caption) > * > * { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .requests-container td[data-label="Schedule"] { min-width: 180px !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-pulse { animation: none; }
+    .table-hover tbody tr:hover { transition: none; }
+}
+
+@media print {
+    .adm-topbar { display: none !important; }
+    .adm-page { margin-left: 0 !important; }
+}

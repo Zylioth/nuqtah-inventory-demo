@@ -149,9 +149,10 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
     </style>
 </head>
 <body>
+<?php include 'includes/sidebar.php'; ?>
 
-<div class="main-content">
-    <div class="container-fluid inventory-container">
+<main class="main-content adm-page">
+    <div class="container-fluid inventory-container px-3 px-md-4">
 
         <script>
         document.addEventListener('DOMContentLoaded', function() {
@@ -171,17 +172,14 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
         });
         </script>
 
-        <div class="d-flex align-items-center justify-content-between mb-2 gap-3">
-            <a href="index.php" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
-                <i class="bi bi-arrow-left"></i> Dashboard
-            </a>
+        <div class="adm-head">
+            <div>
+                <h1 class="fw-bold mb-1">Inventory Management</h1>
+                <p class="text-muted">Overview of ITQSHHB assets and equipment stock.</p>
+            </div>
             <a href="add_assets.php" class="btn btn-teal rounded-pill px-4 py-2 shadow-sm">
-                <i class="bi bi-plus-lg me-2"></i> Add New Asset
+                <i class="bi bi-plus-lg me-2" aria-hidden="true"></i> Add New Asset
             </a>
-        </div>
-        <div class="mb-4">
-            <h2 class="fw-bold mb-1">Inventory Management</h2>
-            <p class="text-muted mb-0">Overview of ITQSHHB assets and equipment stock.</p>
         </div>
 
         <div class="row g-3 mb-4">
@@ -226,11 +224,11 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
                         <div class="input-group">
                             <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
                             <input type="text" name="search" id="adminSearch" class="form-control border-start-0 ps-0" 
-                                   placeholder="Search by name, category or ID..." value="<?php echo htmlspecialchars($search); ?>">     
+                                   placeholder="Search by name, category or ID..." aria-label="Search inventory" value="<?php echo htmlspecialchars($search); ?>">     
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <select class="form-select" name="category" id="categoryFilter" onchange="document.getElementById('filterForm').submit();">
+                        <select class="form-select" name="category" id="categoryFilter" aria-label="Filter by category" onchange="document.getElementById('filterForm').submit();">
                             <option value="">All Categories</option>
                             <?php foreach ($categories as $category): ?>
                                 <option value="<?php echo htmlspecialchars($category); ?>" <?php echo $category_filter === $category ? 'selected' : ''; ?>>
@@ -245,8 +243,8 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
         </div>
 
         <div class="card rounded-4 overflow-hidden">
-            <div class="table-responsive">
-                <table class="table align-middle mb-0 table-hover">
+            <div class="table-responsive stack-host">
+                <table class="table align-middle mb-0 table-hover stack stack-media">
                     <thead class="table-light">
                         <tr>
                             <th class="ps-4 py-3">Image</th>
@@ -279,10 +277,10 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
                                     $img = !empty($row['asset_image']) ? "../assets/upload/" . $row['asset_image'] : "../assets/img/no_image_available.jpg";
                                 ?>
                                 <tr>
-                                    <td class="ps-4">
-                                        <img src="<?php echo $img; ?>" class="asset-thumb border" alt="Asset">
+                                    <td class="ps-4 cell-media">
+                                        <img src="<?php echo $img; ?>" class="asset-thumb border" alt="">
                                     </td>
-                                    <td class="asset-name-cell">
+                                    <td class="asset-name-cell cell-title">
                                         <div class="fw-bold text-dark"><?php echo htmlspecialchars($row['asset_name']); ?></div>
                                         <small class="text-muted">ID: #<?php echo str_pad($row['asset_id'], 4, '0', STR_PAD_LEFT); ?></small>
                                         <button class="btn btn-link btn-sm p-0 text-decoration-none fw-bold asset-tag-btn view-tags-trigger" 
@@ -292,8 +290,8 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
                                             <i class="bi bi-tag-fill"></i> View Asset Tags
                                         </button>
                                     </td>
-                                    <td class="d-none d-md-table-cell"><span class="badge bg-light text-dark border"><?php echo htmlspecialchars($row['category']); ?></span></td>
-                                    <td class="d-none d-lg-table-cell">
+                                    <td class="d-none d-md-table-cell" data-label="Category"><span class="badge bg-light text-dark border"><?php echo htmlspecialchars($row['category']); ?></span></td>
+                                    <td class="d-none d-lg-table-cell" data-label="In stock">
                                         <span class="fw-bold text-dark"><?php echo $current; ?></span> 
                                         <span class="text-muted">/ <?php echo $total; ?></span>
                                         <div class="progress mt-1" style="height: 5px; width: 80px;">
@@ -304,14 +302,14 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
                                             <div class="progress-bar <?php echo $bar_color; ?>" role="progressbar" style="width: <?php echo $percent; ?>%"></div>
                                         </div>
                                     </td>
-                                    <td><span class="badge <?php echo $badge_class; ?> rounded-pill px-3"><?php echo $status_label; ?></span></td>
-                                    <td class="text-end pe-4">
+                                    <td data-label="Status"><span class="badge <?php echo $badge_class; ?> rounded-pill px-3"><?php echo $status_label; ?></span></td>
+                                    <td class="text-end pe-4 cell-actions">
                                         <div class="action-buttons">
-                                            <a href="edit_asset.php?id=<?php echo $row['asset_id']; ?>" class="btn btn-light btn-sm border">
-                                                <i class="bi bi-pencil text-dark"></i>
+                                            <a href="edit_asset.php?id=<?php echo $row['asset_id']; ?>" class="btn btn-light btn-sm border" title="Edit" aria-label="Edit <?php echo htmlspecialchars($row['asset_name'], ENT_QUOTES); ?>">
+                                                <i class="bi bi-pencil text-dark" aria-hidden="true"></i>
                                             </a>
-                                            <button class="btn btn-light btn-sm border text-danger" onclick="showDeleteModal(<?php echo $row['asset_id']; ?>)">
-                                                <i class="bi bi-trash"></i>
+                                            <button class="btn btn-light btn-sm border text-danger" title="Delete" aria-label="Delete <?php echo htmlspecialchars($row['asset_name'], ENT_QUOTES); ?>" onclick="showDeleteModal(<?php echo $row['asset_id']; ?>)">
+                                                <i class="bi bi-trash" aria-hidden="true"></i>
                                             </button>
                                         </div>
                                     </td>
@@ -355,7 +353,7 @@ $lowStockCount = (int) $lowStockStmt->fetchColumn();
         </div>
         <?php endif; ?>
     </div>
-</div>
+</main>
 
 <div class="modal fade" id="deleteModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">

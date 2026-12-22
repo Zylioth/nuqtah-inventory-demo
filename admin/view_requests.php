@@ -98,24 +98,18 @@ $requests = $stmt->fetchAll();
     </style>
 </head>
 <body>
+<?php include 'includes/sidebar.php'; ?>
 
-<div class="main-content">
-    <div class="container-fluid requests-container">
+<main class="main-content adm-page">
+    <div class="container-fluid requests-container px-3 px-md-4">
 
         <div class="mb-4">
-            <div class="d-flex align-items-center mb-3">
-                <a href="index.php" class="btn btn-outline-secondary btn-sm rounded-pill px-3 me-3">
-                    <i class="bi bi-arrow-left"></i> Dashboard
-                </a>
-                <h2 class="fw-bold mb-0">Borrowing Requests</h2>
-            </div>
-            <div class="ms-md-5 ps-md-2">
-                <p class="text-muted mb-0">Review and manage equipment loan applications for ITQSHHB.</p>
-            </div>
+            <h1 class="fw-bold mb-1">Borrowing Requests</h1>
+            <p class="text-muted mb-0">Review and manage equipment loan applications for ITQSHHB.</p>
         </div>
 
         <?php if (isset($_GET['msg'])): ?>
-            <div class="alert alert-dismissible fade show border-0 shadow-sm rounded-3 ms-md-5 mb-4 
+            <div class="alert alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4
                 <?php 
                     if ($_GET['msg'] == 'issued' || $_GET['msg'] == 'approved') echo 'alert-success';
                     elseif ($_GET['msg'] == 'returned') echo 'alert-info';
@@ -147,19 +141,19 @@ $requests = $stmt->fetchAll();
 
         <div class="row mb-4">
             <div class="col-md-5">
-                <div class="input-group shadow-sm ms-md-5">
+                <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white border-end-0">
                         <i class="bi bi-search text-muted"></i>
                     </span>
                     <input type="text" id="requestSearch" class="form-control border-start-0 ps-0" 
-                        placeholder="Search by requester, asset, or status..." onkeyup="filterRequests()">
+                        placeholder="Search by requester, asset, or status..." aria-label="Search requests" oninput="filterRequests()">
                 </div>
             </div>
         </div>
 
-        <div class="card rounded-4 overflow-hidden ms-md-5">
-            <div class="table-responsive">
-                <table class="table align-middle mb-0 table-hover">
+        <div class="card rounded-4 overflow-hidden">
+            <div class="table-responsive stack-host">
+                <table class="table align-middle mb-0 table-hover stack stack-wide">
                     <thead class="table-light">
                         <tr>
                             <th class="ps-4 py-3">Requester</th>
@@ -193,16 +187,16 @@ $requests = $stmt->fetchAll();
                                 }
                             ?>
                             <tr>
-                                <td class="ps-4">
+                                <td class="ps-4 cell-full">
                                     <div class="fw-bold text-dark"><?php echo htmlspecialchars($row['full_name']); ?></div>
                                     <small class="text-muted">ID: #<?php echo htmlspecialchars($row['user_id']); ?></small>
                                 </td>
-                                <td>
+                                <td data-label="Item">
                                     <div class="fw-bold text-dark"><?php echo htmlspecialchars($row['asset_name']); ?></div>
                                     <span class="badge bg-light text-dark border mt-1"><?php echo htmlspecialchars($row['category']); ?></span>
                                 </td>
                                 
-                                <td>
+                                <td data-label="Asset tag">
                                     <?php if (!empty($row['assigned_tag_name'])): ?>
                                         <span class="badge bg-teal text-white shadow-sm" style="font-family: monospace;">
                                             <i class="bi bi-tag-fill me-1"></i><?php echo htmlspecialchars($row['assigned_tag_name']); ?>
@@ -212,13 +206,13 @@ $requests = $stmt->fetchAll();
                                     <?php endif; ?>
                                 </td>
 
-                                <td>
+                                <td data-label="Quantity">
                                     <span class="badge rounded-pill" style="background-color: rgba(0, 121, 107, 0.1); color: #004D40; padding: 6px 12px;">
                                         <?php echo htmlspecialchars($row['quantity']); ?>
                                     </span>
                                 </td>
 
-                                <td style="min-width: 250px;">
+                                <td class="cell-full" data-label="Schedule" style="min-width: 210px;">
                                     <div class="d-flex flex-column py-1">
                                         <!-- Requested date row -->
                                         <div class="schedule-item">
@@ -297,13 +291,13 @@ $requests = $stmt->fetchAll();
                                     </div>
                                 </td>
 
-                                <td>
+                                <td data-label="Status">
                                     <span class="badge <?php echo $badge_class; ?> rounded-pill status-badge">
                                         <?php echo htmlspecialchars($display_status); ?>
                                     </span>
                                 </td>
 
-                                <td class="text-end pe-4">
+                                <td class="text-end pe-4 cell-actions">
                                     <!-- Inner Action wrapper block to avoid HTML5 table engine flex stretching bugs -->
                                     <div class="action-buttons">
                                         <?php if ($status == 'Pending'): ?>
@@ -336,12 +330,15 @@ $requests = $stmt->fetchAll();
                                 </td>
                             </tr>
                         <?php endforeach; ?>
+                        <?php if (empty($requests)): ?>
+                            <tr><td colspan="7" class="text-center py-5 text-muted">No borrowing requests yet.</td></tr>
+                        <?php endif; ?>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-</div>
+</main>
 
 <!-- Upgraded Handover Modal (Matches view_asset_tags modal) -->
 <div class="modal fade" id="handoverModal" tabindex="-1" aria-hidden="true">

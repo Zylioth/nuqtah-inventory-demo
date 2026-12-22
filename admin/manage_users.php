@@ -158,17 +158,14 @@ $users = $stmt->fetchAll();
     </style>
 </head>
 <body>
+<?php include 'includes/sidebar.php'; ?>
 
+<main class="adm-page">
 <div class="main-content">
-    <div class="d-flex justify-content-between align-items-center mb-4 header-flex">
+    <div class="adm-head">
         <div>
-            <div class="d-flex align-items-center mb-2">
-                <a href="index.php" class="btn btn-outline-secondary btn-sm rounded-pill px-3 me-3">
-                    <i class="bi bi-arrow-left"></i> Dashboard
-                </a>
-                <h2 class="fw-bold mb-0 text-dark">User Management</h2>
-            </div>
-            <p class="text-muted mb-0 ms-md-5 ps-md-2">Control access levels and manage user accounts for Nuqtah.</p>
+            <h1 class="fw-bold mb-1 text-dark">User Management</h1>
+            <p class="text-muted">Control access levels and manage user accounts for Nuqtah.</p>
         </div>
         <button class="btn btn-teal text-white rounded-pill px-4 py-2 shadow-sm btn-add-user" data-bs-toggle="modal" data-bs-target="#addUserModal">
             <i class="bi bi-person-plus-fill me-2"></i> Add New User
@@ -208,15 +205,15 @@ $users = $stmt->fetchAll();
                 <div class="input-group">
                     <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
                     <input type="text" name="search" id="userSearch" class="form-control border-start-0 ps-0" 
-                        placeholder="Search by name, username, email or role..." value="<?php echo htmlspecialchars($search); ?>">
+                        placeholder="Search by name, username, email or role..." aria-label="Search users" value="<?php echo htmlspecialchars($search); ?>">
                 </div>
             </form>
         </div>
     </div>
 
     <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
-        <div class="table-responsive">
-            <table class="table align-middle mb-0 table-hover">
+        <div class="table-responsive stack-host">
+            <table class="table align-middle mb-0 table-hover stack">
                 <thead class="table-light">
                     <tr>
                         <th class="ps-4 py-3">Full Name</th>
@@ -231,12 +228,12 @@ $users = $stmt->fetchAll();
                     <?php if (count($users) > 0): ?>
                         <?php foreach ($users as $user): ?>
                             <tr>
-                                <td class="ps-4">
+                                <td class="ps-4 cell-full">
                                     <div class="fw-bold text-dark"><?php echo htmlspecialchars($user['full_name']); ?></div>
                                     <small class="text-muted"><?php echo htmlspecialchars($user['email']); ?></small>
                                 </td>
-                                <td><code><?php echo htmlspecialchars($user['username']); ?></code></td>
-                                <td>
+                                <td data-label="Username / ID"><code><?php echo htmlspecialchars($user['username']); ?></code></td>
+                                <td data-label="Role">
                                     <?php if ($user['role'] == 'Admin'): ?>
                                         <span class="badge rounded-pill role-badge badge-admin">Admin</span>
                                     <?php elseif ($user['role'] == 'Staff'): ?>
@@ -245,8 +242,8 @@ $users = $stmt->fetchAll();
                                         <span class="badge rounded-pill role-badge badge-student">Student</span>
                                     <?php endif; ?>
                                 </td>
-                                <td>
-                                    <?php 
+                                <td data-label="Status">
+                                    <?php
                                         $status = $user['account_status'];
                                         $badge_class = 'status-active';
                                         if ($status == 'Suspended') $badge_class = 'status-suspended';
@@ -256,8 +253,8 @@ $users = $stmt->fetchAll();
                                         <?php echo htmlspecialchars($status); ?>
                                     </span>
                                 </td>
-                                <td class="text-secondary"><?php echo date('d M Y', strtotime($user['created_at'])); ?></td>
-                                <td class="text-end pe-4">
+                                <td class="text-secondary" data-label="Joined"><?php echo date('d M Y', strtotime($user['created_at'])); ?></td>
+                                <td class="text-end pe-4 cell-actions">
                                     <div class="d-inline-flex align-items-center gap-1">
                                         <!-- Replaced JSON escaping attribute string inside onclick with HTML5 attributes -->
                                         <button class="btn btn-sm btn-outline-primary rounded-pill px-3 edit-user-trigger" 
@@ -271,7 +268,7 @@ $users = $stmt->fetchAll();
                                         </button>
                                         <?php if ($user['user_id'] != $_SESSION['user_id']): ?>
                                             <button class="btn btn-sm btn-link text-danger p-2 delete-user-trigger" 
-                                                    title="Delete User" 
+                                                    title="Delete User" aria-label="Delete <?php echo htmlspecialchars($user['full_name'], ENT_QUOTES); ?>"
                                                     data-user-id="<?php echo $user['user_id']; ?>"
                                                     data-full-name="<?php echo htmlspecialchars($user['full_name'], ENT_QUOTES); ?>">
                                                 <i class="bi bi-trash fs-5"></i>
@@ -320,6 +317,7 @@ $users = $stmt->fetchAll();
         </div>
     <?php endif; ?>
 </div>
+</main>
 
 <!-- Add User Modal (Upgraded Design Structure) -->
 <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true">

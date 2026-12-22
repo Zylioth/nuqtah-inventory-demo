@@ -147,8 +147,9 @@ if ($report_type == 'borrowing') {
 
 <?php include 'includes/sidebar.php'; ?>
 
-<div class="main-content">
+<main class="main-content adm-page">
     <div class="container-fluid d-print-none mb-4">
+        <h1 class="fw-bold mb-3">Reports</h1>
         <div class="card border-0 shadow-sm rounded-4">
             <div class="card-body p-4">
                 <form method="GET" class="row g-3 align-items-end">
@@ -170,7 +171,7 @@ if ($report_type == 'borrowing') {
                     </div>
                     <div class="col-md-3 d-flex gap-2">
                         <button type="submit" class="btn btn-teal w-100 rounded-pill fw-bold py-2">Generate Report</button>
-                        <button type="button" onclick="window.print()" class="btn btn-outline-dark rounded-pill px-3 py-2">
+                        <button type="button" onclick="window.print()" class="btn btn-outline-dark rounded-pill px-3 py-2" title="Print report" aria-label="Print report">
                             <i class="bi bi-printer-fill"></i>
                         </button>
                     </div>
@@ -259,7 +260,8 @@ if ($report_type == 'borrowing') {
             </div>
         </div>
 
-        <table class="table audit-table mt-4">
+        <div class="stack-host">
+        <table class="table audit-table mt-4 stack">
             <thead>
                 <?php if ($report_type == 'borrowing'): ?>
                     <tr>
@@ -295,15 +297,15 @@ if ($report_type == 'borrowing') {
                     <?php foreach ($data as $row): ?>
                         <tr>
                             <?php if ($report_type == 'borrowing'): ?>
-                                <td class="text-muted small">#REQ-<?php echo $row['request_id']; ?></td>
-                                <td>
+                                <td class="text-muted small" data-label="Ref">#REQ-<?php echo $row['request_id']; ?></td>
+                                <td data-label="Borrower">
                                     <div class="fw-bold text-dark"><?php echo htmlspecialchars($row['full_name']); ?></div>
                                     <div class="text-muted small" style="font-size: 0.75rem;">ID: <?php echo htmlspecialchars($row['student_id']); ?></div>
                                 </td>
-                                <td class="text-dark fw-semibold"><?php echo htmlspecialchars($row['asset_name']); ?></td>
-                                <td class="small text-secondary"><?php echo date('d M Y', strtotime($row['return_date'])); ?></td>
-                                
-                                <td class="small">
+                                <td class="text-dark fw-semibold" data-label="Asset"><?php echo htmlspecialchars($row['asset_name']); ?></td>
+                                <td class="small text-secondary" data-label="Deadline"><?php echo date('d M Y', strtotime($row['return_date'])); ?></td>
+
+                                <td class="small" data-label="Returned">
                                     <?php 
                                     if (!empty($row['actual_return_date'])) {
                                         $deadline_date = date('Y-m-d', strtotime($row['return_date']));
@@ -314,12 +316,12 @@ if ($report_type == 'borrowing') {
                                         
                                         echo "<span class='$color'>" . date('d M Y', strtotime($row['actual_return_date'])) . "</span>";
                                     } else { 
-                                        echo '<span class="text-muted">—</span>'; 
+                                        echo '<span class="text-muted">Not yet</span>';
                                     }
                                     ?>
                                 </td>
 
-                                <td class="text-end fw-bold small">
+                                <td class="text-end fw-bold small" data-label="Status">
                                     <?php 
                                         $deadline_date = date('Y-m-d', strtotime($row['return_date']));
                                         $actual_date = !empty($row['actual_return_date']) ? date('Y-m-d', strtotime($row['actual_return_date'])) : null;
@@ -346,17 +348,17 @@ if ($report_type == 'borrowing') {
                                 </td>
 
                             <?php elseif ($report_type == 'logs'): ?>
-                                <td class="text-muted small">#LOG-<?php echo $row['log_id']; ?></td>
-                                <td class="small text-secondary"><?php echo date('d/m/y H:i', strtotime($row['timestamp'])); ?></td>
-                                <td class="fw-bold text-dark small"><?php echo htmlspecialchars($row['full_name']); ?></td>
-                                <td colspan="3" class="small text-secondary"><?php echo htmlspecialchars($row['action_taken']); ?></td>
+                                <td class="text-muted small" data-label="Log">#LOG-<?php echo $row['log_id']; ?></td>
+                                <td class="small text-secondary" data-label="Time"><?php echo date('d/m/y H:i', strtotime($row['timestamp'])); ?></td>
+                                <td class="fw-bold text-dark small cell-full" data-label="Admin"><?php echo htmlspecialchars($row['full_name']); ?></td>
+                                <td colspan="3" class="small text-secondary" data-label="Action"><?php echo htmlspecialchars($row['action_taken']); ?></td>
                             
                             <?php else: ?>
-                                <td class="text-muted small">#AST-<?php echo $row['asset_id']; ?></td>
-                                <td class="fw-bold text-dark"><?php echo htmlspecialchars($row['asset_name']); ?></td>
-                                <td class="small"><span class="badge bg-light text-dark border"><?php echo htmlspecialchars($row['category']); ?></span></td>
-                                <td class="text-dark fw-semibold"><?php echo $row['current_stock']; ?> <span class="text-muted">/ <?php echo $row['total_stock']; ?></span></td>
-                                <td colspan="2" class="text-end small fw-bold text-uppercase">
+                                <td class="text-muted small" data-label="Ref">#AST-<?php echo $row['asset_id']; ?></td>
+                                <td class="fw-bold text-dark" data-label="Name"><?php echo htmlspecialchars($row['asset_name']); ?></td>
+                                <td class="small" data-label="Category"><span class="badge bg-light text-dark border"><?php echo htmlspecialchars($row['category']); ?></span></td>
+                                <td class="text-dark fw-semibold" data-label="Stock"><?php echo $row['current_stock']; ?> <span class="text-muted">/ <?php echo $row['total_stock']; ?></span></td>
+                                <td colspan="2" class="text-end small fw-bold text-uppercase" data-label="Status">
                                     <?php 
                                         if ($row['current_stock'] == 0) {
                                             echo '<span class="text-danger">OUT OF STOCK</span>';
@@ -373,6 +375,7 @@ if ($report_type == 'borrowing') {
                 <?php endif; ?>
             </tbody>
         </table>
+        </div>
 
         <!-- Formal Certification Sign-off Panel for print verification -->
         <div class="signature-block">
@@ -397,6 +400,6 @@ if ($report_type == 'borrowing') {
             </div>
         </div>
     </div>
-</div>
+</main>
 </body>
 </html>

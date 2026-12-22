@@ -16,8 +16,20 @@
             ['admin_logs.php', 'bi-clock-history', 'Activity logs'],
         ],
     ];
+    // Add/Edit asset pages belong to the Inventory section.
+    $nav_page = in_array($current_page, ['add_assets.php', 'edit_asset.php'], true) ? 'manage_assets.php' : $current_page;
 ?>
 <?php if (function_exists('demo_render_notice')) { demo_render_notice(); } ?>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="../assets/css/admin.css" rel="stylesheet">
+<?php if ($current_page !== 'index.php'): // the dashboard has its own menu button ?>
+<header class="adm-topbar d-print-none">
+    <button type="button" data-sidebar-toggle aria-label="Open navigation" aria-controls="adminSidebar" aria-expanded="false">
+        <i class="bi bi-list" aria-hidden="true"></i>
+    </button>
+    <a href="index.php"><img src="../assets/img/logoNuqtah_White.png" alt="Nuqtah dashboard"></a>
+</header>
+<?php endif; ?>
 <style>
     :root {
         --sidebar-width: 260px;
@@ -187,8 +199,8 @@
             <ul class="nav nav-pills flex-column">
                 <?php foreach ($links as [$href, $icon, $label]): ?>
                     <li class="nav-item">
-                        <a href="<?php echo $href; ?>" class="nav-link <?php echo ($current_page == $href) ? 'active' : ''; ?>"
-                           <?php echo ($current_page == $href) ? 'aria-current="page"' : ''; ?>>
+                        <a href="<?php echo $href; ?>" class="nav-link <?php echo ($nav_page == $href) ? 'active' : ''; ?>"
+                           <?php echo ($nav_page == $href) ? 'aria-current="page"' : ''; ?>>
                             <i class="bi <?php echo $icon; ?>" aria-hidden="true"></i><span><?php echo htmlspecialchars($label); ?></span>
                         </a>
                     </li>
@@ -253,6 +265,17 @@
         var overlay = document.getElementById('sidebarOverlay');
         if (!sidebar || !overlay) return;
 
+        // Tie each field label to its control, and name the dialog close buttons.
+        document.querySelectorAll('label.form-label:not([for])').forEach(function (label, index) {
+            var field = label.parentElement.querySelector('input:not([type=hidden]), select, textarea');
+            if (!field) return;
+            if (!field.id) field.id = 'adm-field-' + index;
+            label.htmlFor = field.id;
+        });
+        document.querySelectorAll('.btn-close:not([aria-label])').forEach(function (button) {
+            button.setAttribute('aria-label', 'Close');
+        });
+
         var isOpen = false;
 
         function setOpen(open) {
@@ -266,7 +289,16 @@
             });
         }
 
-        function toggle() { setOpen(!isOpen); }
+        var opener = null;
+
+        function toggle() {
+            if (!isOpen) opener = document.activeElement;
+            setOpen(!isOpen);
+            // Keyboard users land inside the menu, and return to the button on close.
+            if (isOpen) {
+                setTimeout(function () { sidebar.querySelector('[data-sidebar-close]').focus(); }, 320);
+            }
+        }
 
         document.querySelectorAll('[data-sidebar-toggle], #menuToggle').forEach(function (button) {
             button.addEventListener('click', function (event) {
@@ -282,7 +314,10 @@
         overlay.addEventListener('click', function () { setOpen(false); });
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && isOpen) setOpen(false);
+            if (event.key === 'Escape' && isOpen) {
+                setOpen(false);
+                if (opener) opener.focus();
+            }
         });
 
         // Close after tapping a link on a small screen.
@@ -292,23 +327,9 @@
             });
         });
 
-        // Pages without their own hamburger still get a way to open the menu.
-        if (!document.querySelector('[data-sidebar-toggle], #menuToggle')) {
-            var fab = document.createElement('button');
-            fab.type = 'button';
-            fab.className = 'sidebar-fallback-toggle';
-            fab.setAttribute('data-sidebar-toggle', '');
-            fab.setAttribute('aria-label', 'Open navigation');
-            fab.setAttribute('aria-expanded', 'false');
-            fab.innerHTML = '<i class="bi bi-list" aria-hidden="true"></i>';
-            fab.style.cssText = 'position:fixed;right:1rem;bottom:1rem;z-index:1035;display:none;place-items:center;width:3rem;height:3rem;border:0;border-radius:50%;background:#00796B;color:#fff;font-size:1.35rem;box-shadow:0 14px 26px -12px rgba(0,60,50,.8)';
-            document.body.appendChild(fab);
-            fab.addEventListener('click', toggle);
-
-            var mq = window.matchMedia('(max-width: 991.98px)');
-            var sync = function () { fab.style.display = mq.matches ? 'grid' : 'none'; };
-            if (mq.addEventListener) { mq.addEventListener('change', sync); } else { mq.addListener(sync); }
-            sync();
-        }
+        // Widening the window while the menu is open must not leave the page locked.
+        window.matchMedia('(min-width: 992px)').addEventListener('change', function (event) {
+            if (event.matches && isOpen) setOpen(false);
+        });
     });
 </script>

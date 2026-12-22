@@ -2,6 +2,8 @@
 // Securely fetch active page name to toggle active class in sidebar menu
 $current_page = basename($_SERVER['PHP_SELF']);
 ?>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="assets/css/user.css" rel="stylesheet">
 <style>
     /* --- Sidebar toggle button --- */
     .btn-menu-toggle {

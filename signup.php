@@ -47,7 +47,7 @@ if (isset($_GET['error'])) {
 <main class="auth">
     <section class="auth-pane auth-pane--form">
         <div class="auth-stack">
-            <a class="auth-brand" href="index.php" aria-label="Nuqtah — back to home">
+            <a class="auth-brand" href="index.php" aria-label="Nuqtah, back to home">
                 <img src="assets/img/logoNuqtah_White.png" alt="Nuqtah">
             </a>
 
@@ -144,7 +144,7 @@ if (isset($_GET['error'])) {
         <div class="auth-visual-inner">
             <span class="auth-visual-kicker">ITQSHHB</span>
             <p class="auth-visual-title">Your campus IT, in one place.</p>
-            <p class="auth-visual-note">Request equipment, follow live stock, and return it on time — all from one dashboard.</p>
+            <p class="auth-visual-note">Request equipment, follow live stock, and return it on time, all from one dashboard.</p>
         </div>
     </aside>
 </main>

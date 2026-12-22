@@ -1,0 +1,46 @@
+/* Shared layer for the signed-in user pages and the password recovery pages. */
+
+body { font-family: 'Outfit', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+
+@media (max-width: 991.98px), (pointer: coarse) {
+    header .btn-menu-toggle {
+        display: grid;
+        place-items: center;
+        min-width: 44px;
+        min-height: 44px;
+    }
+    header .btn-outline-light {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .us-close { width: 44px; height: 44px; }
+    .us-link { min-height: 44px; }
+
+    .form-control,
+    .form-select,
+    .nq-search-input { min-height: 44px; font-size: 1rem; }
+    .card .btn,
+    .modal .btn,
+    .nq-btn,
+    .nq-search-btn,
+    .nq-chip { min-height: 44px; }
+    .card .btn,
+    .modal .btn,
+    .nq-chip { display: inline-flex; align-items: center; justify-content: center; }
+    .card .btn.w-100 { display: flex; }
+    .page-link { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
+}
+
+.pagination { flex-wrap: wrap; justify-content: center; }
+
+/* Cart */
+.cart-card { padding: 1rem; }
+@media (min-width: 576px) { .cart-card { padding: 1.5rem; } }
+.cart-step, .cart-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+}

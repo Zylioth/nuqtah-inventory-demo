@@ -129,6 +129,7 @@ foreach ($cart_items as $item) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Review Request - Nuqtah</title>
     <link rel="icon" type="image/png" href="/Nuqtah_IT/assets/img/Nuqtah_logo_small.png">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -139,16 +140,16 @@ foreach ($cart_items as $item) {
 <?php include 'includes/header.php'; ?>
 <?php include 'includes/users_sidebar.php'; ?>
 
-<div class="container py-5">
+<main class="container py-4 py-md-5">
     <div class="row justify-content-center">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <?php if (isset($error)): ?>
                 <div class="alert alert-danger rounded-4 mb-4"><?php echo $error; ?></div>
             <?php endif; ?>
 
-            <div class="card border-0 shadow-sm rounded-4 p-4">
-                <div class="d-flex justify-content-between align-items-center mb-4">
-                    <h2 class="fw-bold m-0">Review Your Request</h2>
+            <div class="card border-0 shadow-sm rounded-4 cart-card">
+                <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-4">
+                    <h1 class="h2 fw-bold m-0">Review Your Request</h1>
                     <a href="inventory_list.php" class="btn btn-outline-secondary btn-sm rounded-pill">Add More Items</a>
                 </div>
 
@@ -175,14 +176,14 @@ foreach ($cart_items as $item) {
                                 </td>
                                 <td>
                                     <div class="d-flex align-items-center">
-                                        <a href="actions/update_cart.php?id=<?php echo $id; ?>&action=minus" class="btn btn-sm btn-outline-secondary">-</a>
-                                        <span class="mx-3 fw-bold"><?php echo $qty; ?></span>
-                                        <a href="actions/update_cart.php?id=<?php echo $id; ?>&action=plus" class="btn btn-sm btn-outline-secondary">+</a>
+                                        <a href="actions/update_cart.php?id=<?php echo $id; ?>&action=minus" class="btn btn-sm btn-outline-secondary cart-step" aria-label="Decrease quantity of <?php echo htmlspecialchars($item['asset_name'], ENT_QUOTES); ?>">-</a>
+                                        <span class="mx-2 mx-sm-3 fw-bold"><?php echo $qty; ?></span>
+                                        <a href="actions/update_cart.php?id=<?php echo $id; ?>&action=plus" class="btn btn-sm btn-outline-secondary cart-step" aria-label="Increase quantity of <?php echo htmlspecialchars($item['asset_name'], ENT_QUOTES); ?>">+</a>
                                     </div>
                                 </td>
                                 <td class="text-end">
-                                    <a href="actions/remove_from_cart.php?id=<?php echo $id; ?>" class="text-danger">
-                                        <i class="bi bi-trash"></i>
+                                    <a href="actions/remove_from_cart.php?id=<?php echo $id; ?>" class="text-danger cart-remove" aria-label="Remove <?php echo htmlspecialchars($item['asset_name'], ENT_QUOTES); ?>">
+                                        <i class="bi bi-trash" aria-hidden="true"></i>
                                     </a>                                
                                 </td>
                             </tr>
@@ -193,15 +194,15 @@ foreach ($cart_items as $item) {
                 <form method="POST" class="mt-4 pt-3 border-top">
                     <div class="row g-3">
                         <div class="col-md-6">
-                            <label class="form-label fw-bold">Expected Pickup Date</label>
-                            <input type="date" name="pickup_date" class="form-control rounded-3" required 
+                            <label class="form-label fw-bold" for="pickup_date">Expected Pickup Date</label>
+                            <input type="date" id="pickup_date" name="pickup_date" class="form-control rounded-3" required 
                                    min="<?php echo date('Y-m-d'); ?>" value="<?php echo date('Y-m-d'); ?>">
                             <small class="text-muted">Select when you plan to pick up the items (same-day allowed).</small>
                         </div>
 
                         <div class="col-md-6" id="return_date_section" style="<?php echo $onlyConsumables ? 'display:none;' : ''; ?>">
-                            <label class="form-label fw-bold">Expected Return Date</label>
-                            <input type="date" name="return_date" class="form-control rounded-3" 
+                            <label class="form-label fw-bold" for="return_date">Expected Return Date</label>
+                            <input type="date" id="return_date" name="return_date" class="form-control rounded-3" 
                                    <?php echo !$onlyConsumables ? 'required' : ''; ?> 
                                    min="<?php echo date('Y-m-d'); ?>">
                             <small class="text-muted">Please select when you plan to return the durable items.</small>
@@ -217,7 +218,9 @@ foreach ($cart_items as $item) {
             </div>
         </div>
     </div>
-</div>
+</main>
 
+<!-- Needed for the menu button: the account drawer is a Bootstrap offcanvas -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
