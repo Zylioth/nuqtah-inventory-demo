@@ -38,27 +38,33 @@ jobs:
       - name: Run the demo guard test
         run: php tests/demo_guard_test.php
 
-      - name: Upload over FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: ${{ vars.FTP_SERVER_DIR || 'htdocs/' }}
-          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
-          # Setting exclude replaces the action's defaults, so .git is listed too.
-          # The hosted .env holds the live database settings and must stay untouched.
-          exclude: |
-            **/.git*
-            **/.git*/**
-            **/.env*
-            tests/**
-            docs/**
-            docker/**
-            storage/*.log
-            Dockerfile
-            docker-compose.yml
-            .dockerignore
-            railway.json
-            README.md
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # lftp reconnects and retries when InfinityFree resets a connection.
+      # The traffic is encrypted; the certificate is not verified.
+      # Nothing is deleted on the server.
+      - name: Upload over FTPS
+        timeout-minutes: 30
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SERVER_DIR: ${{ vars.FTP_SERVER_DIR || 'htdocs/' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run && '--dry-run' || '' }}
+        run: |
+          # Code is sent every time. Pictures and video only when missing or a different size.
+          # The hosted .env holds the live database settings and is never sent.
+          cat > "$RUNNER_TEMP/deploy.lftp" <<SCRIPT
+          set cmd:fail-exit yes
+          set ftp:ssl-force yes
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate no
+          set net:timeout 30
+          set net:max-retries 10
+          set net:reconnect-interval-base 5
+          open --env-password -u "$FTP_USERNAME" "$FTP_SERVER"
+          mirror -R $DRY_RUN --verbose --transfer-all -x '(^|/)\.git' -x '(^|/)\.env' -x '^(tests|docs|docker)/' -x '^storage/.*\.log$' -x '^(Dockerfile|docker-compose\.yml|\.dockerignore|railway\.json|README\.md)$' -x '^assets/(img|upload|video)/' . "$SERVER_DIR"
+          mirror -R $DRY_RUN --verbose --ignore-time -x '^(css|js)/' assets "${SERVER_DIR}assets"
+          SCRIPT
+          lftp -f "$RUNNER_TEMP/deploy.lftp"
