@@ -64,7 +64,7 @@ jobs:
           set net:max-retries 10
           set net:reconnect-interval-base 5
           open --env-password -u "$FTP_USERNAME" "$FTP_SERVER"
-          mirror -R $DRY_RUN --verbose --transfer-all -x '(^|/)\.git' -x '(^|/)\.env' -x '^(tests|docs|docker)/' -x '^storage/.*\.log$' -x '^(Dockerfile|docker-compose\.yml|\.dockerignore|railway\.json|README\.md)$' -x '^assets/(img|upload|video)/' . "$SERVER_DIR"
-          mirror -R $DRY_RUN --verbose --ignore-time -x '^(css|js)/' assets "${SERVER_DIR}assets"
+          mirror -R $DRY_RUN --no-perms --verbose --transfer-all -x '(^|/)\.git' -x '(^|/)\.env' -x '^(tests|docs|docker)/' -x '^storage/.*\.log$' -x '^(Dockerfile|docker-compose\.yml|\.dockerignore|railway\.json|README\.md)$' -x '^assets/(img|upload|video)/' . "$SERVER_DIR"
+          mirror -R $DRY_RUN --no-perms --verbose --ignore-time -x '^(css|js)/' assets "${SERVER_DIR}assets"
           SCRIPT
           lftp -f "$RUNNER_TEMP/deploy.lftp"
