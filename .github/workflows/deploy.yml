@@ -1,0 +1,64 @@
+name: Deploy demo to InfinityFree
+
+# Uploads over FTP only. Database changes still have to be run in phpMyAdmin.
+#
+# Repository secrets (Settings > Secrets and variables > Actions > Secrets):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+# Repository variables (same page, Variables tab):
+#   DEPLOY_ENABLED   "true" to deploy on every push to main
+#   FTP_SERVER_DIR   optional, defaults to htdocs/ (must end with /)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List what would be uploaded without changing the site"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-infinityfree
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.DEPLOY_ENABLED == 'true')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check PHP syntax
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Run the demo guard test
+        run: php tests/demo_guard_test.php
+
+      - name: Upload over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'htdocs/' }}
+          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+          # Setting exclude replaces the action's defaults, so .git is listed too.
+          # The hosted .env holds the live database settings and must stay untouched.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.env*
+            tests/**
+            docs/**
+            docker/**
+            storage/*.log
+            Dockerfile
+            docker-compose.yml
+            .dockerignore
+            railway.json
+            README.md
